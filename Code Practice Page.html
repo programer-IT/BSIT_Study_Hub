@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Practice — Java · C++ · HTML</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f5f5; margin:0; padding:0; }
+  header { background:#222; color:#fff; padding:20px; text-align:center;}
+  header h1 { margin-bottom:5px; }
+  .container { max-width: 900px; margin: 20px auto; padding: 20px; background:#fff; border-radius:8px; box-shadow:0 4px 10px rgba(0,0,0,0.05);}
+  h2 { color:#333; margin-bottom:10px;}
+  .exercise { margin-bottom:20px; }
+  textarea { width:100%; height:200px; font-family: monospace; font-size:14px; padding:10px; border-radius:6px; border:1px solid #ccc; }
+  button { padding:8px 16px; border:none; background:#007bff; color:#fff; border-radius:4px; cursor:pointer; margin-top:5px; }
+  button:hover { background:#0056b3; }
+  iframe { width:100%; height:250px; border:1px solid #ccc; margin-top:10px; }
+  p small { color:#555; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🖥️ Code Practice Hub</h1>
+  <p>Test your coding skills in Java, C++, and HTML</p>
+</header>
+
+<div class="container">
+
+<h2>HTML & JS Practice</h2>
+<div class="exercise">
+  <label>Write a small HTML + JavaScript snippet:</label>
+  <textarea id="htmlCode"><!DOCTYPE html>
+<html>
+<body>
+<h1>Hello World</h1>
+<button onclick="myFunction()">Click Me</button>
+<script>
+function myFunction(){
+  alert('Hello from JS!');
+}
+</script>
+</body>
+</html></textarea>
+  <button onclick="runHTML()">Run Code</button>
+  <iframe id="htmlOutput"></iframe>
+</div>
+
+<h2>Java Practice</h2>
+<div class="exercise">
+  <label>Write your Java code:</label>
+  <textarea id="javaCode" placeholder="Type your Java code here..."></textarea>
+  <button onclick="runJava()">Run in JDoodle</button>
+  <p><small>⚠️ Browsers cannot execute Java directly. Clicking the button will open JDoodle with your code.</small></p>
+</div>
+
+<h2>C++ Practice</h2>
+<div class="exercise">
+  <label>Write your C++ code:</label>
+  <textarea id="cppCode" placeholder="Type your C++ code here..."></textarea>
+  <button onclick="runCpp()">Run in JDoodle</button>
+  <p><small>⚠️ Browsers cannot execute C++ directly. Clicking the button will open JDoodle with your code.</small></p>
+</div>
+
+</div>
+
+<script>
+function runHTML(){
+  const code = document.getElementById('htmlCode').value;
+  const iframe = document.getElementById('htmlOutput');
+  iframe.srcdoc = code;
+}
+
+// Open JDoodle for Java
+function runJava(){
+  const code = encodeURIComponent(document.getElementById('javaCode').value);
+  const url = `https://www.jdoodle.com/online-java-compiler/?editor=${code}`;
+  window.open(url, '_blank');
+}
+
+// Open JDoodle for C++
+function runCpp(){
+  const code = encodeURIComponent(document.getElementById('cppCode').value);
+  const url = `https://www.jdoodle.com/online-compiler-c++/?editor=${code}`;
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
